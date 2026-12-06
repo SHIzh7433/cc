@@ -1,62 +1,3 @@
-  <p class="desc">实时 Codex Reset 追踪器：帮你盯着 <a href="https://x.com/thsottiaux" target="_blank">@thsottiaux</a> 的重置公告，省得你反复刷 X。</p>
-  <div class="bar">
-    <div class="btns"><button class="cbtn" onclick="showM('sub')">✈️</button><button class="cbtn" onclick="showM('sub')">✉️</button></div>
-    <button class="tz" id="tzBtn">本地时间 ⇄</button>
-  </div>
-  <section class="card yl">
-    <div class="tag">📅 已安排重置</div>
-    <div class="big" id="cdTxt">暂无新排期</div>
-    <div class="sub" id="dlTxt">等待 @thsottiaux 发布下一次重置公告</div>
-    <div class="qt">“全球重置已完成。正在持续盯梢下一次额度刷新窗口”</div>
-    <button class="lk" onclick="showM('notice')">查看公告 ↗</button>
-  </section>
-  <section class="card gd">
-    <div class="tag" style="color:var(--mt)">最近一次 CODEX 重置</div>
-    <div class="hl" id="agoTxt">5天前</div>
-    <div class="ft"><div class="sub" id="lrTxt">全球常规重置 · 12月2日 08:00</div><button class="pray" id="prBtn">🙏 <span id="prCnt">61,125</span></button></div>
-  </section>
-  <div class="stats">
-    <button class="sc s1" onclick="showM('hist')"><div class="sl">重置次数</div><div class="sv">75</div></button>
-    <button class="sc s2" onclick="showM('hist')"><div class="sl">平均等待</div><div class="sv">6.0天</div></button>
-    <button class="sc s3" onclick="showM('hist')"><div class="sl">最长等待</div><div class="sv">67.7天</div></button>
-  </div>
-</div>
-<div class="mask" id="mask" onclick="if(event.target.id==='mask')this.classList.remove('show')">
-  <div class="modal"><div class="mhd"><strong id="mTitle"></strong><button class="cls" onclick="document.getElementById('mask').classList.remove('show')">✕</button></div><div id="mBody" style="margin-top:12px"></div></div>
-</div>
-<script>
-  const g = id => document.getElementById(id);
-  g('thBtn').onclick = () => { document.body.classList.toggle('dark'); g('thBtn').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙'; };
-  let pst = false;
-  const lastDate = new Date('2026-12-02T08:00:00+08:00');
-  const fmt = d => d.toLocaleString('zh-CN', { timeZone: pst ? 'America/Los_Angeles' : undefined, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
-  function renderTimes() {
-    g('tzBtn').textContent = pst ? '美国时间 (PST) ⇄' : '本地时间 ⇄';
-    const days = Math.max(0, Math.floor((Date.now() - lastDate) / 864e5));
-    g('agoTxt').textContent = days === 0 ? '今天' : `${days}天前`;
-    g('lrTxt').textContent = `全球常规重置 · ${fmt(lastDate)}${pst ? ' (PST)' : ''}`;
-    g('dlTxt').textContent = `已同步至 ${fmt(new Date())}${pst ? ' (PST)' : ' (本地时间)'}`;
-  }
-  renderTimes();
-  g('tzBtn').onclick = () => { pst = !pst; renderTimes(); };
-  let cnt = +(localStorage.getItem('cp') || 61125);
-  g('prCnt').textContent = cnt.toLocaleString();
-  g('prBtn').onclick = () => {
-    cnt++; localStorage.setItem('cp', cnt); g('prCnt').textContent = cnt.toLocaleString();
-    const s = document.createElement('span'); s.className = 'p1'; s.textContent = '+1';
-    g('prBtn').appendChild(s); setTimeout(() => s.remove(), 700);
-  };
-  function showM(t) {
-    const map = {
-      notice: ['📢 官方重置公告详情', '<p style="font-size:14px;background:var(--bg);padding:12px;border-radius:10px;border:2px solid var(--bd)">@thsottiaux: Global Codex rate-limit reset completed on Dec 1 PST. Monitoring for the next reset window.</p>'],
-      sub: ['🔔 开启重置推送提醒', '<p class="sub">检测到新重置推文时立即通知：</p><div class="inrow"><input id="si" placeholder="邮箱或 @Telegram" /><button class="sbtn" onclick="g(\'sm\').textContent=g(\'si\').value?\'✅ 已登记提醒\':\'请输入有效账号\'">订阅</button></div><p id="sm" style="font-size:13px;color:#22c55e;font-weight:700;margin-top:8px"></p>'],
-      hist: ['📊 近期 Codex 重置历史', '<div class="row"><span><b>#75</b> 全球常规重置</span><span>12月02日 08:00</span></div><div class="row"><span><b>#74</b> 备用重置额度</span><span>11月26日 15:26</span></div><div class="row"><span><b>#73</b> 全球常规重置</span><span>11月20日 08:00</span></div><div class="row" style="border:none"><span><b>#72</b> 周末额度补充</span><span>11月14日 07:30</span></div>']
-    };
-    g('mTitle').textContent = map[t][0]; g('mBody').innerHTML = map[t][1]; g('mask').classList.add('show');
-  }
-</script>
-</body>
-</html>
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -116,3 +57,62 @@
     <div class="brand"><div class="av">🧑🏻</div><div><div class="tt">Codex Resets</div><div class="lv"><span class="dot"></span>实时追踪中</div></div></div>
     <div class="btns"><a class="cbtn" href="https://x.com/thsottiaux" target="_blank">𝕏</a><button class="cbtn" id="thBtn">🌙</button></div>
   </header>
+  <p class="desc">实时 Codex Reset 追踪器：帮你盯着 <a href="https://x.com/thsottiaux" target="_blank">@thsottiaux</a> 的重置公告，省得你反复刷 X。</p>
+  <div class="bar">
+    <div class="btns"><button class="cbtn" onclick="showM('sub')">✈️</button><button class="cbtn" onclick="showM('sub')">✉️</button></div>
+    <button class="tz" id="tzBtn">本地时间 ⇄</button>
+  </div>
+  <section class="card yl">
+    <div class="tag">📅 已安排重置</div>
+    <div class="big" id="cdTxt">暂无新排期</div>
+    <div class="sub" id="dlTxt">等待 @thsottiaux 发布下一次重置公告</div>
+    <div class="qt">“全球重置已完成。正在持续盯梢下一次额度刷新窗口”</div>
+    <button class="lk" onclick="showM('notice')">查看公告 ↗</button>
+  </section>
+  <section class="card gd">
+    <div class="tag" style="color:var(--mt)">最近一次 CODEX 重置</div>
+    <div class="hl" id="agoTxt">5天前</div>
+    <div class="ft"><div class="sub" id="lrTxt">全球常规重置 · 12月2日 08:00</div><button class="pray" id="prBtn">🙏 <span id="prCnt">61,125</span></button></div>
+  </section>
+  <div class="stats">
+    <button class="sc s1" onclick="showM('hist')"><div class="sl">重置次数</div><div class="sv">75</div></button>
+    <button class="sc s2" onclick="showM('hist')"><div class="sl">平均等待</div><div class="sv">6.0天</div></button>
+    <button class="sc s3" onclick="showM('hist')"><div class="sl">最长等待</div><div class="sv">67.7天</div></button>
+  </div>
+</div>
+<div class="mask" id="mask" onclick="if(event.target.id==='mask')this.classList.remove('show')">
+  <div class="modal"><div class="mhd"><strong id="mTitle"></strong><button class="cls" onclick="document.getElementById('mask').classList.remove('show')">✕</button></div><div id="mBody" style="margin-top:12px"></div></div>
+</div>
+<script>
+  const g = id => document.getElementById(id);
+  g('thBtn').onclick = () => { document.body.classList.toggle('dark'); g('thBtn').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙'; };
+  let pst = false;
+  const lastDate = new Date('2026-12-02T08:00:00+08:00');
+  const fmt = d => d.toLocaleString('zh-CN', { timeZone: pst ? 'America/Los_Angeles' : undefined, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+  function renderTimes() {
+    g('tzBtn').textContent = pst ? '美国时间 (PST) ⇄' : '本地时间 ⇄';
+    const days = Math.max(0, Math.floor((Date.now() - lastDate) / 864e5));
+    g('agoTxt').textContent = days === 0 ? '今天' : `${days}天前`;
+    g('lrTxt').textContent = `全球常规重置 · ${fmt(lastDate)}${pst ? ' (PST)' : ''}`;
+    g('dlTxt').textContent = `已同步至 ${fmt(new Date())}${pst ? ' (PST)' : ' (本地时间)'}`;
+  }
+  renderTimes();
+  g('tzBtn').onclick = () => { pst = !pst; renderTimes(); };
+  let cnt = +(localStorage.getItem('cp') || 61125);
+  g('prCnt').textContent = cnt.toLocaleString();
+  g('prBtn').onclick = () => {
+    cnt++; localStorage.setItem('cp', cnt); g('prCnt').textContent = cnt.toLocaleString();
+    const s = document.createElement('span'); s.className = 'p1'; s.textContent = '+1';
+    g('prBtn').appendChild(s); setTimeout(() => s.remove(), 700);
+  };
+  function showM(t) {
+    const map = {
+      notice: ['📢 官方重置公告详情', '<p style="font-size:14px;background:var(--bg);padding:12px;border-radius:10px;border:2px solid var(--bd)">@thsottiaux：全球 Codex 速率限制（额度）已于太平洋时间 12 月 1 日完成重置。正在持续盯梢下一次重置窗口。</p>'],
+      sub: ['🔔 开启重置推送提醒', '<p class="sub">检测到新重置推文时立即通知：</p><div class="inrow"><input id="si" placeholder="邮箱或 @Telegram" /><button class="sbtn" onclick="g(\'sm\').textContent=g(\'si\').value?\'✅ 已登记提醒\':\'请输入有效账号\'">订阅</button></div><p id="sm" style="font-size:13px;color:#22c55e;font-weight:700;margin-top:8px"></p>'],
+      hist: ['📊 近期 Codex 重置历史', '<div class="row"><span><b>#75</b> 全球常规重置</span><span>12月02日 08:00</span></div><div class="row"><span><b>#74</b> 备用重置额度</span><span>11月26日 15:26</span></div><div class="row"><span><b>#73</b> 全球常规重置</span><span>11月20日 08:00</span></div><div class="row" style="border:none"><span><b>#72</b> 周末额度补充</span><span>11月14日 07:30</span></div>']
+    };
+    g('mTitle').textContent = map[t][0]; g('mBody').innerHTML = map[t][1]; g('mask').classList.add('show');
+  }
+</script>
+</body>
+</html>
