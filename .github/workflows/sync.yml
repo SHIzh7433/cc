@@ -1,0 +1,30 @@
+name: Sync Codex Resets
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch status
+        run: |
+          python3 -c "
+          import urllib.request, json, datetime
+          req = urllib.request.Request('https://codex-resets.com/api/v1/status', headers={'User-Agent': 'Mozilla/5.0'})
+          try:
+              data = json.loads(urllib.request.urlopen(req, timeout=15).read().decode())
+          except Exception as e:
+              data = {'error': str(e)}
+          data['synced_at'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          open('data.json', 'w').write(json.dumps(data, ensure_ascii=False, indent=2))
+          "
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --staged --quiet || git commit -m "chore: sync status" && git push
