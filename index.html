@@ -1,215 +1,172 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Codex Resets 追踪与历史 — 实时重置看板</title>
-  <!-- 引入 Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 引入 Google Fonts: Noto Sans SC & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            cream: '#FAF6E8',
-            darkbg: '#161618',
-            darkcard: '#222226',
-            ink: '#1A1A1A',
-            cardYellow: '#FBE8A6',
-            badgeYellow: '#F8D44C',
-            statYellow: '#F9D857',
-            statPink: '#F5B5D2',
-            statBlue: '#93D2F3',
-            prayOrange: '#F35627',
-          }
-        }
-      }
-    };
-  </script>
-
-  <style>
-    /* 基础变量与主题切换 */
-    :root {
-      --border-color: #1A1A1A;
-      --shadow-color: #1A1A1A;
-      --dot-color: rgba(26, 26, 26, 0.14);
-    }
-
-    html.dark {
-      --border-color: #E5E5E5;
-      --shadow-color: #000000;
-      --dot-color: rgba(255, 255, 255, 0.12);
-    }
-
-    body {
-      font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    /* Neobrutalism 核心边框与硬阴影 */
-    .neo-card {
-      border: 2.5px solid var(--border-color);
-      box-shadow: 4px 4px 0px var(--shadow-color);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.25s ease;
-    }
-
-    .neo-card-interactive:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0px var(--shadow-color);
-    }
-
-    .neo-card-interactive:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px var(--shadow-color);
-    }
-
-    .neo-btn {
-      border: 2.5px solid var(--border-color);
-      box-shadow: 2.5px 2.5px 0px var(--shadow-color);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
-      user-select: none;
-    }
-
-    .neo-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 3.5px 3.5px 0px var(--shadow-color);
-    }
-
-    .neo-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0px 0px 0px var(--shadow-color);
-    }
-
-    /* 点阵底纹卡片 */
-    .dot-pattern {
-      background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
-      background-size: 16px 16px;
-    }
-
-    /* 虚线下划线 */
-    .dotted-underline {
-      border-bottom: 2px dotted currentColor;
-      padding-bottom: 1px;
-    }
-
-    /* 飘字动效 (+1) */
-    @keyframes floatUp {
-      0% {
-        opacity: 1;
-        transform: translateY(0) scale(0.9);
-      }
-      50% {
-        opacity: 1;
-        transform: translateY(-22px) scale(1.1);
-      }
-      100% {
-        opacity: 0;
-        transform: translateY(-42px) scale(1);
-      }
-    }
-
-    .float-plus-one {
-      position: absolute;
-      pointer-events: none;
-      font-weight: 900;
-      font-size: 0.95rem;
-      color: #F35627;
-      text-shadow: 1px 1px 0px #1A1A1A;
-      animation: floatUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      z-index: 30;
-    }
-
-    html.dark .float-plus-one {
-      color: #FF7A50;
-      text-shadow: 1px 1px 0px #000000;
-    }
-
-    /* 脉冲状态点 */
-    @keyframes pulseDot {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-      50% {
-        transform: scale(1.35);
-        opacity: 0.6;
-      }
-    }
-
-    .pulse-indicator {
-      animation: pulseDot 2s infinite ease-in-out;
-    }
-
-    /* 弹窗过渡 */
-    .modal-backdrop {
-      backdrop-filter: blur(2px);
-      transition: opacity 0.2s ease;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Codex Resets 追踪与历史</title>
+<style>
+  :root {
+    --bg: #fdf6e9;
+    --card: #ffffff;
+    --card-yellow: #fef0b2;
+    --card-pink: #f9a8d4;
+    --card-blue: #93c5fd;
+    --text: #18181b;
+    --muted: #52525b;
+    --border: #18181b;
+    --shadow: 4px 4px 0px #18181b;
+    --accent: #f97316;
+  }
+  body.dark {
+    --bg: #18181b;
+    --card: #27272a;
+    --card-yellow: #423815;
+    --card-pink: #50223c;
+    --card-blue: #1e3a5f;
+    --text: #fafafa;
+    --muted: #a1a1aa;
+    --border: #e4e4e7;
+    --shadow: 4px 4px 0px #000000;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 20px 16px 48px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: #27272a; border: 2.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+  }
+  .title { font-size: 21px; font-weight: 900; letter-spacing: -0.5px; }
+  .live { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
+  .icon-btns { display: flex; gap: 8px; }
+  .circle-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--card); color: var(--text);
+    border: 2.5px solid var(--border); box-shadow: 2px 2px 0 var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-weight: 700; font-size: 15px; text-decoration: none;
+  }
+  .circle-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+  .desc { font-size: 14px; color: var(--text); margin-bottom: 14px; }
+  .desc a { color: var(--text); font-weight: 700; text-decoration: underline; }
+  .sub-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .tz-btn {
+    background: transparent; border: none; color: var(--text);
+    font-size: 13px; font-weight: 700; cursor: pointer; padding: 6px 4px;
+  }
+  .card {
+    background: var(--card); border: 2.5px solid var(--border);
+    border-radius: 16px; box-shadow: var(--shadow);
+    padding: 18px; margin-bottom: 18px; position: relative;
+  }
+  .card.yellow { background: var(--card-yellow); }
+  .card.grid-bg {
+    background-image: radial-gradient(rgba(128,128,128,0.22) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .card-tag { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .big-num { font-size: 32px; font-weight: 900; line-height: 1.2; margin-bottom: 6px; }
+  .highlight-box {
+    display: inline-block; background: #facc15; color: #18181b;
+    padding: 4px 14px; border-radius: 10px; border: 2px solid #18181b;
+    font-size: 34px; font-weight: 900; margin: 6px 0 12px;
+  }
+  .sub-text { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .quote { font-size: 14px; font-weight: 600; margin: 8px 0 12px; }
+  .link-btn {
+    background: none; border: none; color: var(--text);
+    font-size: 13px; font-weight: 800; text-decoration: underline; cursor: pointer;
+  }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 2px dashed rgba(128,128,128,0.35); padding-top: 12px; margin-top: 6px;
+  }
+  .pray-btn {
+    background: var(--accent); color: #fff;
+    border: 2.5px solid var(--border); border-radius: 12px;
+    box-shadow: 3px 3px 0 var(--border);
+    padding: 6px 14px; font-size: 15px; font-weight: 900;
+    cursor: pointer; display: flex; align-items: center; gap: 6px; position: relative;
+  }
+  .pray-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border); }
+  .plus-one {
+    position: absolute; top: -22px; right: 10px;
+    color: var(--accent); font-weight: 900; font-size: 15px;
+    animation: floatUp 0.7s ease-out forwards; pointer-events: none;
+  }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-18px); }
+  }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat-card {
+    border: 2.5px solid var(--border); border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--border); padding: 12px 10px;
+    cursor: pointer; text-align: left; color: var(--text);
+  }
+  .stat-card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border); }
+  .stat-card.s1 { background: var(--card-yellow); }
+  .stat-card.s2 { background: var(--card-pink); }
+  .stat-card.s3 { background: var(--card-blue); }
+  .stat-label { font-size: 11px; font-weight: 800; opacity: 0.85; margin-bottom: 4px; }
+  .stat-val { font-size: 20px; font-weight: 900; }
+  .modal-mask {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+    align-items: center; justify-content: center; padding: 16px; z-index: 50;
+  }
+  .modal-mask.show { display: flex; }
+  .modal {
+    background: var(--card); color: var(--text);
+    border: 2.5px solid var(--border); border-radius: 16px;
+    box-shadow: 6px 6px 0 var(--border); width: 100%; max-width: 400px; padding: 20px;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .modal-title { font-size: 17px; font-weight: 900; }
+  .close-btn {
+    background: var(--card); border: 2px solid var(--border); border-radius: 8px;
+    width: 28px; height: 28px; font-weight: 900; cursor: pointer; color: var(--text);
+  }
+  .hist-item {
+    display: flex; justify-content: space-between; padding: 8px 0;
+    border-bottom: 1px solid rgba(128,128,128,0.25); font-size: 13px;
+  }
+  .input-row { display: flex; gap: 8px; margin-top: 12px; }
+  .input-row input {
+    flex: 1; padding: 8px 10px; border: 2px solid var(--border);
+    border-radius: 10px; background: var(--bg); color: var(--text); font-size: 14px;
+  }
+  .submit-btn {
+    background: #22c55e; color: #18181b; font-weight: 800;
+    border: 2px solid var(--border); border-radius: 10px; padding: 0 14px; cursor: pointer;
+  }
+</style>
 </head>
-<body class="bg-cream text-ink dark:bg-darkbg dark:text-neutral-100 min-h-screen flex flex-col items-center px-4 py-6 sm:py-10 selection:bg-badgeYellow selection:text-ink">
-
-  <!-- 主容器 -->
-  <main class="w-full max-w-[460px] flex flex-col gap-5">
-
-    <!-- 1. 顶部导航栏 -->
-    <header class="flex items-center justify-between pt-1">
-      <!-- 左侧头像与标题 -->
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-full border-[2.5px] border-ink dark:border-neutral-200 overflow-hidden bg-amber-200 shadow-[2px_2px_0px_#1A1A1A] dark:shadow-[2px_2px_0px_#000] shrink-0 flex items-center justify-center">
-          <!-- 矢量卡通开发者头像，保证零外部图片裂图风险 -->
-          <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true">
-            <rect width="64" height="64" fill="#2A2623" />
-            <circle cx="32" cy="56" r="20" fill="#1F2937" />
-            <circle cx="32" cy="27" r="13" fill="#F3C6A5" />
-            <path d="M19 25 C19 14, 45 14, 45 25 C43 19, 21 19, 19 25 Z" fill="#3B281E" />
-            <path d="M20 22 C22 12, 42 12, 44 22 C41 17, 23 17, 20 22 Z" fill="#2B1C14" />
-            <circle cx="27.5" cy="26.5" r="1.6" fill="#1A1A1A" />
-            <circle cx="36.5" cy="26.5" r="1.6" fill="#1A1A1A" />
-            <path d="M28 32.5 Q32 36 36 32.5" stroke="#1A1A1A" stroke-width="2" fill="none" stroke-linecap="round" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-[22px] sm:text-2xl font-black tracking-tight leading-none">
-            Codex Resets
-          </h1>
-          <div id="sync-status-badge" class="mt-1 inline-flex items-center gap-1.5 text-[11px] font-bold text-neutral-600 dark:text-neutral-400">
-            <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-            <span id="sync-text">实时追踪中</span>
-          </div>
-        </div>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="brand">
+      <div class="avatar">🧑🏻</div>
+      <div>
+        <div class="title">Codex Resets</div>
+        <div class="live"><span class="dot"></span>实时追踪中</div>
       </div>
-
-      <!-- 右侧三个圆形功能按钮 -->
-      <div class="flex items-center gap-2.5">
-        <!-- 刷新 / 同步数据源按钮 -->
-        <button
-          id="btn-sync"
-          type="button"
-          title="同步最新状态 / 切换数据源"
-          aria-label="同步最新状态"
-          class="neo-btn w-10 h-10 rounded-full bg-white dark:bg-darkcard flex items-center justify-center text-ink dark:text-neutral-100 cursor-pointer"
-        >
-          <svg id="icon-globe" class="w-5 h-5 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-        </button>
-
-        <!-- X (Twitter) 账号按钮 -->
-        <a
-          href="https://x.com/thsottiaux"
-          target="_blank"
-          rel="noopener noreferrer"
-          titl
+    </div>
+    <div class="icon-btns">
+      <a class="circle-btn" href="https://x.com/thsottiaux" target="_blank" title="查看 X 账号">𝕏</a>
+      <button class="circle-
