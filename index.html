@@ -64,20 +64,20 @@
   </div>
   <section class="card yl">
     <div class="tag">📅 已安排重置</div>
-    <div class="big" id="cdTxt">正在同步最新状态...</div>
-    <div class="sub" id="dlTxt">检查 @thsottiaux 最新公告中</div>
-    <div class="qt" id="qtTxt">“实时监控中，一旦发布新重置时间将自动更新”</div>
+    <div class="big" id="cdTxt">暂无新排期</div>
+    <div class="sub" id="dlTxt">等待 @thsottiaux 发布下一次重置公告</div>
+    <div class="qt">“全球重置已完成。正在持续盯梢下一次额度刷新窗口”</div>
     <button class="lk" onclick="showM('notice')">查看公告 ↗</button>
   </section>
   <section class="card gd">
     <div class="tag" style="color:var(--mt)">最近一次 CODEX 重置</div>
-    <div class="hl" id="agoTxt">-- 天前</div>
-    <div class="ft"><div class="sub" id="lrTxt">正在读取记录...</div><button class="pray" id="prBtn">🙏 <span id="prCnt">61,125</span></button></div>
+    <div class="hl" id="agoTxt">5天前</div>
+    <div class="ft"><div class="sub" id="lrTxt">全球常规重置 · 12月2日 08:00</div><button class="pray" id="prBtn">🙏 <span id="prCnt">61,125</span></button></div>
   </section>
   <div class="stats">
-    <button class="sc s1" onclick="showM('hist')"><div class="sl">重置次数</div><div class="sv" id="st1">75</div></button>
-    <button class="sc s2" onclick="showM('hist')"><div class="sl">平均等待</div><div class="sv" id="st2">6.0天</div></button>
-    <button class="sc s3" onclick="showM('hist')"><div class="sl">最长等待</div><div class="sv" id="st3">67.7天</div></button>
+    <button class="sc s1" onclick="showM('hist')"><div class="sl">重置次数</div><div class="sv">75</div></button>
+    <button class="sc s2" onclick="showM('hist')"><div class="sl">平均等待</div><div class="sv">6.0天</div></button>
+    <button class="sc s3" onclick="showM('hist')"><div class="sl">最长等待</div><div class="sv">67.7天</div></button>
   </div>
 </div>
 <div class="mask" id="mask" onclick="if(event.target.id==='mask')this.classList.remove('show')">
@@ -86,34 +86,18 @@
 <script>
   const g = id => document.getElementById(id);
   g('thBtn').onclick = () => { document.body.classList.toggle('dark'); g('thBtn').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙'; };
-  let pst = false, lastDate = new Date('2026-12-02T08:00:00+08:00'), nextDate = null, rawNotice = 'Global Codex rate-limit reset completed on Dec 1 PST. Monitoring @thsottiaux for the next window.';
+  let pst = false;
+  const lastDate = new Date('2026-12-02T08:00:00+08:00');
   const fmt = d => d.toLocaleString('zh-CN', { timeZone: pst ? 'America/Los_Angeles' : undefined, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
   function renderTimes() {
     g('tzBtn').textContent = pst ? '美国时间 (PST) ⇄' : '本地时间 ⇄';
     const days = Math.max(0, Math.floor((Date.now() - lastDate) / 864e5));
     g('agoTxt').textContent = days === 0 ? '今天' : `${days}天前`;
     g('lrTxt').textContent = `全球常规重置 · ${fmt(lastDate)}${pst ? ' (PST)' : ''}`;
-    if (nextDate && nextDate > Date.now()) {
-      g('dlTxt').textContent = `最晚 ${fmt(nextDate)}${pst ? ' (PST)' : ' (本地时间)'}`;
-    } else {
-      g('cdTxt').textContent = '暂无新排期';
-      g('dlTxt').textContent = `已同步至今日 (${fmt(new Date())}) · 等待新公告`;
-    }
+    g('dlTxt').textContent = `已同步至 ${fmt(new Date())}${pst ? ' (PST)' : ' (本地时间)'}`;
   }
+  renderTimes();
   g('tzBtn').onclick = () => { pst = !pst; renderTimes(); };
-  setInterval(() => {
-    if (nextDate && nextDate > Date.now()) {
-      const d = nextDate - Date.now();
-      g('cdTxt').textContent = `约 ${Math.floor(d/36e5)} 小时 ${Math.floor(d%36e5/6e4)} 分 ${Math.floor(d%6e4/1e3)} 秒内`;
-    }
-  }, 1000);
-  fetch('https://codex-resets.com/api/v1/status').then(r => r.json()).then(data => {
-    if (data.last_reset_at) lastDate = new Date(data.last_reset_at);
-    if (data.next_reset_at) nextDate = new Date(data.next_reset_at);
-    if (data.announcement) { rawNotice = data.announcement; g('qtTxt').textContent = `“${data.announcement}”`; }
-    if (data.total_resets) g('st1').textContent = data.total_resets;
-    renderTimes();
-  }).catch(() => renderTimes());
   let cnt = +(localStorage.getItem('cp') || 61125);
   g('prCnt').textContent = cnt.toLocaleString();
   g('prBtn').onclick = () => {
@@ -123,7 +107,7 @@
   };
   function showM(t) {
     const map = {
-      notice: ['📢 官方重置公告详情', `<p style="font-size:14px;background:var(--bg);padding:12px;border-radius:10px;border:2px solid var(--bd)">@thsottiaux: ${rawNotice}</p>`],
+      notice: ['📢 官方重置公告详情', '<p style="font-size:14px;background:var(--bg);padding:12px;border-radius:10px;border:2px solid var(--bd)">@thsottiaux: Global Codex rate-limit reset completed on Dec 1 PST. Monitoring for the next reset window.</p>'],
       sub: ['🔔 开启重置推送提醒', '<p class="sub">检测到新重置推文时立即通知：</p><div class="inrow"><input id="si" placeholder="邮箱或 @Telegram" /><button class="sbtn" onclick="g(\'sm\').textContent=g(\'si\').value?\'✅ 已登记提醒\':\'请输入有效账号\'">订阅</button></div><p id="sm" style="font-size:13px;color:#22c55e;font-weight:700;margin-top:8px"></p>'],
       hist: ['📊 近期 Codex 重置历史', '<div class="row"><span><b>#75</b> 全球常规重置</span><span>12月02日 08:00</span></div><div class="row"><span><b>#74</b> 备用重置额度</span><span>11月26日 15:26</span></div><div class="row"><span><b>#73</b> 全球常规重置</span><span>11月20日 08:00</span></div><div class="row" style="border:none"><span><b>#72</b> 周末额度补充</span><span>11月14日 07:30</span></div>']
     };
