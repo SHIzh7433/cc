@@ -5,168 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Codex Resets 追踪与历史</title>
 <style>
-  :root {
-    --bg: #fdf6e9;
-    --card: #ffffff;
-    --card-yellow: #fef0b2;
-    --card-pink: #f9a8d4;
-    --card-blue: #93c5fd;
-    --text: #18181b;
-    --muted: #52525b;
-    --border: #18181b;
-    --shadow: 4px 4px 0px #18181b;
-    --accent: #f97316;
-  }
-  body.dark {
-    --bg: #18181b;
-    --card: #27272a;
-    --card-yellow: #423815;
-    --card-pink: #50223c;
-    --card-blue: #1e3a5f;
-    --text: #fafafa;
-    --muted: #a1a1aa;
-    --border: #e4e4e7;
-    --shadow: 4px 4px 0px #000000;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    padding: 20px 16px 48px;
-    transition: background 0.2s, color 0.2s;
-  }
-  .wrap { max-width: 480px; margin: 0 auto; }
-  .header {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 14px;
-  }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .avatar {
-    width: 46px; height: 46px; border-radius: 50%;
-    background: #27272a; border: 2.5px solid var(--border);
-    display: flex; align-items: center; justify-content: center; font-size: 24px;
-  }
-  .title { font-size: 21px; font-weight: 900; letter-spacing: -0.5px; }
-  .live { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; font-weight: 600; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
-  .icon-btns { display: flex; gap: 8px; }
-  .circle-btn {
-    width: 38px; height: 38px; border-radius: 50%;
-    background: var(--card); color: var(--text);
-    border: 2.5px solid var(--border); box-shadow: 2px 2px 0 var(--border);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-weight: 700; font-size: 15px; text-decoration: none;
-  }
-  .circle-btn:active { transform: translate(2px, 2px); box-shadow: none; }
-  .desc { font-size: 14px; color: var(--text); margin-bottom: 14px; }
-  .desc a { color: var(--text); font-weight: 700; text-decoration: underline; }
-  .sub-bar {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 18px;
-  }
-  .tz-btn {
-    background: transparent; border: none; color: var(--text);
-    font-size: 13px; font-weight: 700; cursor: pointer; padding: 6px 4px;
-  }
-  .card {
-    background: var(--card); border: 2.5px solid var(--border);
-    border-radius: 16px; box-shadow: var(--shadow);
-    padding: 18px; margin-bottom: 18px; position: relative;
-  }
-  .card.yellow { background: var(--card-yellow); }
-  .card.grid-bg {
-    background-image: radial-gradient(rgba(128,128,128,0.22) 1px, transparent 1px);
-    background-size: 14px 14px;
-  }
-  .card-tag { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-  .big-num { font-size: 32px; font-weight: 900; line-height: 1.2; margin-bottom: 6px; }
-  .highlight-box {
-    display: inline-block; background: #facc15; color: #18181b;
-    padding: 4px 14px; border-radius: 10px; border: 2px solid #18181b;
-    font-size: 34px; font-weight: 900; margin: 6px 0 12px;
-  }
-  .sub-text { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-  .quote { font-size: 14px; font-weight: 600; margin: 8px 0 12px; }
-  .link-btn {
-    background: none; border: none; color: var(--text);
-    font-size: 13px; font-weight: 800; text-decoration: underline; cursor: pointer;
-  }
-  .card-footer {
-    display: flex; align-items: center; justify-content: space-between;
-    border-top: 2px dashed rgba(128,128,128,0.35); padding-top: 12px; margin-top: 6px;
-  }
-  .pray-btn {
-    background: var(--accent); color: #fff;
-    border: 2.5px solid var(--border); border-radius: 12px;
-    box-shadow: 3px 3px 0 var(--border);
-    padding: 6px 14px; font-size: 15px; font-weight: 900;
-    cursor: pointer; display: flex; align-items: center; gap: 6px; position: relative;
-  }
-  .pray-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border); }
-  .plus-one {
-    position: absolute; top: -22px; right: 10px;
-    color: var(--accent); font-weight: 900; font-size: 15px;
-    animation: floatUp 0.7s ease-out forwards; pointer-events: none;
-  }
-  @keyframes floatUp {
-    0% { opacity: 1; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(-18px); }
-  }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .stat-card {
-    border: 2.5px solid var(--border); border-radius: 14px;
-    box-shadow: 3px 3px 0 var(--border); padding: 12px 10px;
-    cursor: pointer; text-align: left; color: var(--text);
-  }
-  .stat-card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border); }
-  .stat-card.s1 { background: var(--card-yellow); }
-  .stat-card.s2 { background: var(--card-pink); }
-  .stat-card.s3 { background: var(--card-blue); }
-  .stat-label { font-size: 11px; font-weight: 800; opacity: 0.85; margin-bottom: 4px; }
-  .stat-val { font-size: 20px; font-weight: 900; }
-  .modal-mask {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
-    align-items: center; justify-content: center; padding: 16px; z-index: 50;
-  }
-  .modal-mask.show { display: flex; }
-  .modal {
-    background: var(--card); color: var(--text);
-    border: 2.5px solid var(--border); border-radius: 16px;
-    box-shadow: 6px 6px 0 var(--border); width: 100%; max-width: 400px; padding: 20px;
-  }
-  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .modal-title { font-size: 17px; font-weight: 900; }
-  .close-btn {
-    background: var(--card); border: 2px solid var(--border); border-radius: 8px;
-    width: 28px; height: 28px; font-weight: 900; cursor: pointer; color: var(--text);
-  }
-  .hist-item {
-    display: flex; justify-content: space-between; padding: 8px 0;
-    border-bottom: 1px solid rgba(128,128,128,0.25); font-size: 13px;
-  }
-  .input-row { display: flex; gap: 8px; margin-top: 12px; }
-  .input-row input {
-    flex: 1; padding: 8px 10px; border: 2px solid var(--border);
-    border-radius: 10px; background: var(--bg); color: var(--text); font-size: 14px;
-  }
-  .submit-btn {
-    background: #22c55e; color: #18181b; font-weight: 800;
-    border: 2px solid var(--border); border-radius: 10px; padding: 0 14px; cursor: pointer;
-  }
+  :root { --bg:#fdf6e9; --card:#fff; --cy:#fef0b2; --cp:#f9a8d4; --cb:#93c5fd; --tx:#18181b; --mt:#52525b; --bd:#18181b; --sh:4px 4px 0 #18181b; }
+  body.dark { --bg:#18181b; --card:#27272a; --cy:#423815; --cp:#50223c; --cb:#1e3a5f; --tx:#fafafa; --mt:#a1a1aa; --bd:#e4e4e7; --sh:4px 4px 0 #000; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--tx); line-height:1.5; padding:20px 16px 48px; }
+  .wrap { max-width:480px; margin:0 auto; }
+  .hd, .bar, .ft, .mhd { display:flex; align-items:center; justify-content:space-between; }
+  .hd { margin-bottom:14px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .av { width:46px; height:46px; border-radius:50%; background:#27272a; border:2.5px solid var(--bd); display:flex; align-items:center; justify-content:center; font-size:24px; }
+  .tt { font-size:21px; font-weight:900; }
+  .lv { font-size:12px; color:var(--mt); display:flex; align-items:center; gap:6px; font-weight:600; }
+  .dot { width:8px; height:8px; border-radius:50%; background:#22c55e; }
+  .btns { display:flex; gap:8px; }
+  .cbtn { width:38px; height:38px; border-radius:50%; background:var(--card); color:var(--tx); border:2.5px solid var(--bd); box-shadow:2px 2px 0 var(--bd); display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:700; font-size:15px; text-decoration:none; }
+  .desc { font-size:14px; margin-bottom:14px; }
+  .desc a { color:var(--tx); font-weight:700; }
+  .bar { margin-bottom:18px; }
+  .tz { background:none; border:none; color:var(--tx); font-size:13px; font-weight:700; cursor:pointer; }
+  .card { background:var(--card); border:2.5px solid var(--bd); border-radius:16px; box-shadow:var(--sh); padding:18px; margin-bottom:18px; }
+  .card.yl { background:var(--cy); }
+  .card.gd { background-image:radial-gradient(rgba(128,128,128,.22) 1px,transparent 1px); background-size:14px 14px; }
+  .tag { font-size:13px; font-weight:800; margin-bottom:8px; }
+  .big { font-size:30px; font-weight:900; margin-bottom:6px; }
+  .hl { display:inline-block; background:#facc15; color:#18181b; padding:4px 14px; border-radius:10px; border:2px solid #18181b; font-size:34px; font-weight:900; margin:6px 0 12px; }
+  .sub { font-size:13px; color:var(--mt); }
+  .qt { font-size:14px; font-weight:600; margin:8px 0 12px; }
+  .lk { background:none; border:none; color:var(--tx); font-size:13px; font-weight:800; text-decoration:underline; cursor:pointer; }
+  .ft { border-top:2px dashed rgba(128,128,128,.35); padding-top:12px; margin-top:6px; }
+  .pray { background:#f97316; color:#fff; border:2.5px solid var(--bd); border-radius:12px; box-shadow:3px 3px 0 var(--bd); padding:6px 14px; font-size:15px; font-weight:900; cursor:pointer; position:relative; }
+  .p1 { position:absolute; top:-22px; right:10px; color:#f97316; font-weight:900; animation:up .7s forwards; }
+  @keyframes up { to { opacity:0; transform:translateY(-18px); } }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .sc { border:2.5px solid var(--bd); border-radius:14px; box-shadow:3px 3px 0 var(--bd); padding:12px 10px; cursor:pointer; text-align:left; color:var(--tx); }
+  .sc.s1 { background:var(--cy); } .sc.s2 { background:var(--cp); } .sc.s3 { background:var(--cb); }
+  .sl { font-size:11px; font-weight:800; opacity:.85; margin-bottom:4px; }
+  .sv { font-size:20px; font-weight:900; }
+  .mask { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); align-items:center; justify-content:center; padding:16px; z-index:50; }
+  .mask.show { display:flex; }
+  .modal { background:var(--card); color:var(--tx); border:2.5px solid var(--bd); border-radius:16px; box-shadow:6px 6px 0 var(--bd); width:100%; max-width:400px; padding:20px; }
+  .cls { background:var(--card); border:2px solid var(--bd); border-radius:8px; width:28px; height:28px; font-weight:900; cursor:pointer; color:var(--tx); }
+  .row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(128,128,128,.25); font-size:13px; }
+  .inrow { display:flex; gap:8px; margin-top:12px; }
+  .inrow input { flex:1; padding:8px 10px; border:2px solid var(--bd); border-radius:10px; background:var(--bg); color:var(--tx); }
+  .sbtn { background:#22c55e; color:#18181b; font-weight:800; border:2px solid var(--bd); border-radius:10px; padding:0 14px; cursor:pointer; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="header">
-    <div class="brand">
-      <div class="avatar">🧑🏻</div>
-      <div>
-        <div class="title">Codex Resets</div>
-        <div class="live"><span class="dot"></span>实时追踪中</div>
-      </div>
-    </div>
-    <div class="icon-btns">
-      <a class="circle-btn" href="https://x.com/thsottiaux" target="_blank" title="查看 X 账号">𝕏</a>
-      <button class="circle-
+  <header class="hd">
+    <div class="brand"><div class="av">🧑🏻</div><div><div class="tt">Codex Resets</div><div class="lv"><span class="dot"></span>实时追踪中</div></div></div>
+    <div class="btns"><a class="cbtn" href="https://x.com/thsottiaux" target="_blank">𝕏</a><button class="cbtn" id="thBtn">🌙</button></div>
+  </header>
+  <p class="desc">实时 Codex Reset 追踪器：帮你盯着 <a href="https://x.com/thsottiaux" target="_blank">@thsottiaux</a> 的重置公告，省得你反复刷 X。</p>
+  <div class="bar">
+    <div class="btns"><button class="cbtn" onclick="showM('sub')">✈️</button><button class="cbtn" onclick="showM('sub')">✉️</button></div>
+    <button class="tz" id="tzBtn">本地时间 ⇄</button>
+  </div>
+  <section class="card yl">
+    <div class="tag">📅 已安排重置</div>
+    <div class="big" id="cdTxt">约 11 小时 59 分内</div>
+    <div class="sub" id="dlTxt">最晚 12月2日 周三 08:00 (本地时间)</div>
+    <div class="qt">“全球重置明天大约 4pm PST。我们又回来了”</div>
+    <button class="lk" onclick="showM('notice')">查看公告 ↗</button>
+  </section>
+  <section class="card gd">
+    <div class="tag" style="color:var(--mt)">最近一次 CODEX 重置</div>
+    <div class="hl">5天前</div>
+    <div class="ft"><div class="sub" id="lrTxt">备用重置额度 · 11月26日 15:26</div><button class="pray" id="prBtn">🙏 <span id="prCnt">61,125</span></button></div>
+  </section>
+  <div class="stats">
+    <button class="sc s1" onclick="showM('hist')"><div class="sl">重置次数</div><div class="sv">74</div></button>
+    <button class="sc s2" onclick="showM('hist')"><div class="sl">平均等待</div><div class="sv">6.0天</div></button>
+    <button class="sc s3" onclick="showM('hist')"><div class="sl">最长等待</div><div class="sv">67.7天</div></button>
+  </div>
+</div>
+<div class="mask" id="mask" onclick="if(event.target.id==='mask')this.classList.remove('show')">
+  <div class="modal"><div class="mhd"><strong id="mTitle"></strong><button class="cls" onclick="document.getElementById('mask').classList.remove('show')">✕</button></div><div id="mBody" style="margin-top:12px"></div></div>
+</div>
+<script>
+  const g = id => document.getElementById(id);
+  g('thBtn').onclick = () => { document.body.classList.toggle('dark'); g('thBtn').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙'; };
+  let pst = false;
+  g('tzBtn').onclick = () => {
+    pst = !pst;
+    g('tzBtn').textContent = pst ? '美国时间 (PST) ⇄' : '本地时间 ⇄';
+    g('dlTxt').textContent = pst ? '最晚 12月1日 周二 16:00 (PST)' : '最晚 12月2日 周三 08:00 (本地时间)';
+    g('lrTxt').textContent = pst ? '备用重置额度 · 11月25日 23:26 (PST)' : '备用重置额度 · 11月26日 15:26';
+  };
+  const end = Date.now() + 43158000;
+  setInterval(() => {
+    const d = Math.max(0, end - Date.now());
+    g('cdTxt').textContent = `约 ${Math.floor(d/36e5)} 小时 ${Math.floor(d%36e5/6e4)} 分 ${Math.floor(d%6e4/1e3)} 秒内`;
+  }, 1000);
+  let cnt = +(localStorage.getItem('cp') || 61125);
+  g('prCnt').textContent = cnt.toLocaleString();
+  g('prBtn').onclick = () => {
+    cnt++; localStorage.setItem('cp', cnt); g('prCnt').textContent = cnt.toLocaleString();
+    const s = document.createElement('span'); s.className = 'p1'; s.textContent = '+1';
+    g('prBtn').appendChild(s); setTimeout(() => s.remove(), 700);
+  };
+  function showM(t) {
+    const map = {
+      notice: ['📢 官方重置公告详情', '<p style="font-size:14px;background:var(--bg);padding:12px;border-radius:10px;border:2px solid var(--bd)">@thsottiaux: Global Codex rate-limit reset scheduled around 4:00 PM PST tomorrow. We are so back.</p>'],
+      sub: ['🔔 开启重置推送提醒', '<p class="sub">检测到新重置推文时立即通知：</p><div class="inrow"><input id="si" placeholder="邮箱或 @Telegram" /><button class="sbtn" onclick="g(\'sm\').textContent=g(\'si\').value?\'✅ 已登记提醒\':\'请输入有效账号\'">订阅</button></div><p id="sm" style="font-size:13px;color:#22c55e;font-weight:700;margin-top:8px"></p>'],
+      hist: ['📊 近期 Codex 重置历史', '<div class="row"><span><b>#74</b> 备用重置额度</span><span>11月26日 15:26</span></div><div class="row"><span><b>#73</b> 全球常规重置</span><span>11月20日 08:00</span></div><div class="row"><span><b>#72</b> 周末额度补充</span><span>11月14日 07:30</span></div><div class="row" style="border:none"><span><b>#71</b> 全球常规重置</span><span>11月08日 08:00</span></div>']
+    };
+    g('mTitle').textContent = map[t][0]; g('mBody').innerHTML = map[t][1]; g('mask').classList.add('show');
+  }
+</script>
+</body>
+</html>
