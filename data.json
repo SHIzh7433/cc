@@ -16,13 +16,13 @@
     "stats": {
       "total": 76,
       "last_reset_at": "2026-12-03T07:47:17.000Z",
-      "days_since_last": 5.5,
+      "days_since_last": 5.6,
       "avg_interval_days": 5.9
     }
   },
   "meta": {
     "api_version": "v1",
-    "generated_at": "2026-12-08T20:49:04.223Z"
+    "generated_at": "2026-12-08T21:49:49.643Z"
   },
-  "synced_at": "2026-12-08T20:49:46.171320+00:00"
+  "synced_at": "2026-12-08T21:50:10.370103+00:00"
 }
