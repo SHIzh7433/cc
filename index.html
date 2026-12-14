@@ -10,7 +10,7 @@
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--tx); line-height:1.5; padding:20px 16px 48px; }
   .wrap { max-width:480px; margin:0 auto; }
-  .hd, .bar, .ft, .mhd { display:flex; align-items:center; justify-content:space-between; }
+  .hd, .bar, .ft, .mhd, .thd { display:flex; align-items:center; justify-content:space-between; }
   .hd { margin-bottom:14px; }
   .brand { display:flex; align-items:center; gap:12px; }
   .av { width:46px; height:46px; border-radius:50%; background:#27272a; border:2.5px solid var(--bd); display:flex; align-items:center; justify-content:center; font-size:24px; }
@@ -26,9 +26,10 @@
   .card { background:var(--card); border:2.5px solid var(--bd); border-radius:16px; box-shadow:var(--sh); padding:18px; margin-bottom:18px; }
   .card.yl { background:var(--cy); }
   .card.gd { background-image:radial-gradient(rgba(128,128,128,.22) 1px,transparent 1px); background-size:14px 14px; }
-  .tag { font-size:13px; font-weight:800; margin-bottom:8px; }
-  .big { font-size:30px; font-weight:900; margin-bottom:6px; }
-  .hl { display:inline-block; background:#facc15; color:#18181b; padding:4px 14px; border-radius:10px; border:2px solid #18181b; font-size:34px; font-weight:900; margin:6px 0 12px; }
+  .tag { font-size:13px; font-weight:800; }
+  .ebtn { background:var(--card); color:var(--tx); border:2px solid var(--bd); border-radius:8px; padding:2px 8px; font-size:12px; font-weight:800; cursor:pointer; }
+  .big { font-size:28px; font-weight:900; margin:8px 0 6px; }
+  .hl { display:inline-block; background:#facc15; color:#18181b; padding:4px 14px; border-radius:10px; border:2px solid #18181b; font-size:34px; font-weight:900; margin:8px 0 12px; }
   .sub { font-size:13px; color:var(--mt); }
   .qt { font-size:14px; font-weight:600; margin:8px 0 12px; }
   .lk { background:none; border:none; color:var(--tx); font-size:13px; font-weight:800; text-decoration:underline; cursor:pointer; }
@@ -46,9 +47,9 @@
   .modal { background:var(--card); color:var(--tx); border:2.5px solid var(--bd); border-radius:16px; box-shadow:6px 6px 0 var(--bd); width:100%; max-width:400px; padding:20px; }
   .cls { background:var(--card); border:2px solid var(--bd); border-radius:8px; width:28px; height:28px; font-weight:900; cursor:pointer; color:var(--tx); }
   .row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(128,128,128,.25); font-size:13px; }
-  .inrow { display:flex; gap:8px; margin-top:12px; }
+  .inrow { display:flex; gap:8px; margin-top:10px; }
   .inrow input { flex:1; padding:8px 10px; border:2px solid var(--bd); border-radius:10px; background:var(--bg); color:var(--tx); }
-  .sbtn { background:#22c55e; color:#18181b; font-weight:800; border:2px solid var(--bd); border-radius:10px; padding:0 14px; cursor:pointer; }
+  .sbtn { background:#22c55e; color:#18181b; font-weight:800; border:2px solid var(--bd); border-radius:10px; padding:8px 14px; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -63,19 +64,19 @@
     <button class="tz" id="tzBtn">本地时间 ⇄</button>
   </div>
   <section class="card yl">
-    <div class="tag">📅 已安排重置</div>
-    <div class="big" id="cdTxt">暂无新排期</div>
-    <div class="sub" id="dlTxt">等待 @thsottiaux 发布下一次重置公告</div>
-    <div class="qt">“全球重置已完成。正在持续盯梢下一次额度刷新窗口”</div>
+    <div class="thd"><div class="tag">📅 已安排重置</div><button class="ebtn" onclick="showM('edit')">✏️ 校准排期</button></div>
+    <div class="big" id="cdTxt">正在检查排期...</div>
+    <div class="sub" id="dlTxt">等待 @thsottiaux 发布重置公告</div>
+    <div class="qt" id="qtTxt">“全球重置已完成。正在持续盯梢下一次额度刷新窗口”</div>
     <button class="lk" onclick="showM('notice')">查看公告 ↗</button>
   </section>
   <section class="card gd">
-    <div class="tag" style="color:var(--mt)">最近一次 CODEX 重置</div>
-    <div class="hl" id="agoTxt">5天前</div>
+    <div class="thd"><div class="tag" style="color:var(--mt)">最近一次 CODEX 重置</div><button class="ebtn" onclick="markResetNow()">✓ 刚已重置</button></div>
+    <div class="hl" id="agoTxt">10天前</div>
     <div class="ft"><div class="sub" id="lrTxt">全球常规重置 · 12月2日 08:00</div><button class="pray" id="prBtn">🙏 <span id="prCnt">61,125</span></button></div>
   </section>
   <div class="stats">
-    <button class="sc s1" onclick="showM('hist')"><div class="sl">重置次数</div><div class="sv">75</div></button>
+    <button class="sc s1" onclick="showM('hist')"><div class="sl">重置次数</div><div class="sv" id="st1">75</div></button>
     <button class="sc s2" onclick="showM('hist')"><div class="sl">平均等待</div><div class="sv">6.0天</div></button>
     <button class="sc s3" onclick="showM('hist')"><div class="sl">最长等待</div><div class="sv">67.7天</div></button>
   </div>
@@ -87,17 +88,64 @@
   const g = id => document.getElementById(id);
   g('thBtn').onclick = () => { document.body.classList.toggle('dark'); g('thBtn').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙'; };
   let pst = false;
-  const lastDate = new Date('2026-12-02T08:00:00+08:00');
+  let lastDate = new Date(localStorage.getItem('cr_last') || '2026-12-02T08:00:00+08:00');
+  let nextDate = localStorage.getItem('cr_next') ? new Date(localStorage.getItem('cr_next')) : null;
+  let noticeText = localStorage.getItem('cr_msg') || '全球 Codex 速率限制（额度）已于太平洋时间 12 月 1 日完成重置。正在持续盯梢下一次重置窗口。';
   const fmt = d => d.toLocaleString('zh-CN', { timeZone: pst ? 'America/Los_Angeles' : undefined, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
-  function renderTimes() {
+
+  function render() {
     g('tzBtn').textContent = pst ? '美国时间 (PST) ⇄' : '本地时间 ⇄';
     const days = Math.max(0, Math.floor((Date.now() - lastDate) / 864e5));
     g('agoTxt').textContent = days === 0 ? '今天' : `${days}天前`;
     g('lrTxt').textContent = `全球常规重置 · ${fmt(lastDate)}${pst ? ' (PST)' : ''}`;
-    g('dlTxt').textContent = `已同步至 ${fmt(new Date())}${pst ? ' (PST)' : ' (本地时间)'}`;
+    g('qtTxt').textContent = `“${noticeText}”`;
+    if (nextDate && nextDate > Date.now()) {
+      const d = nextDate - Date.now();
+      g('cdTxt').textContent = `约 ${Math.floor(d/36e5)} 小时 ${Math.floor(d%36e5/6e4)} 分 ${Math.floor(d%6e4/1e3)} 秒内`;
+      g('dlTxt').textContent = `预计 ${fmt(nextDate)}${pst ? ' (PST)' : ' (本地时间)'}`;
+    } else {
+      g('cdTxt').textContent = '暂无新排期';
+      g('dlTxt').textContent = `已同步至 ${fmt(new Date())}${pst ? ' (PST)' : ' (本地时间)'}`;
+    }
   }
-  renderTimes();
-  g('tzBtn').onclick = () => { pst = !pst; renderTimes(); };
+  render();
+  setInterval(render, 1000);
+  g('tzBtn').onclick = () => { pst = !pst; render(); };
+
+  // 自动读取仓库里 GitHub Actions 抓取的 data.json
+  fetch('./data.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(data => {
+    if (!data) return;
+    if (data.last_reset_at) lastDate = new Date(data.last_reset_at);
+    if (data.next_reset_at) nextDate = new Date(data.next_reset_at);
+    if (data.announcement) noticeText = data.announcement;
+    render();
+  }).catch(() => {});
+
+  function saveSchedule() {
+    const hrs = parseFloat(g('eh').value);
+    const msg = g('em').value.trim();
+    if (!isNaN(hrs) && hrs > 0) {
+      nextDate = new Date(Date.now() + hrs * 36e5);
+      localStorage.setItem('cr_next', nextDate.toISOString());
+    } else {
+      nextDate = null;
+      localStorage.removeItem('cr_next');
+    }
+    if (msg) { noticeText = msg; localStorage.setItem('cr_msg', msg); }
+    g('mask').classList.remove('show');
+    render();
+  }
+
+  function markResetNow() {
+    lastDate = new Date();
+    nextDate = null;
+    localStorage.setItem('cr_last', lastDate.toISOString());
+    localStorage.removeItem('cr_next');
+    noticeText = '刚刚已完成新一轮 Codex 额度重置！';
+    localStorage.setItem('cr_msg', noticeText);
+    render();
+  }
+
   let cnt = +(localStorage.getItem('cp') || 61125);
   g('prCnt').textContent = cnt.toLocaleString();
   g('prBtn').onclick = () => {
@@ -105,9 +153,11 @@
     const s = document.createElement('span'); s.className = 'p1'; s.textContent = '+1';
     g('prBtn').appendChild(s); setTimeout(() => s.remove(), 700);
   };
+
   function showM(t) {
     const map = {
-      notice: ['📢 官方重置公告详情', '<p style="font-size:14px;background:var(--bg);padding:12px;border-radius:10px;border:2px solid var(--bd)">@thsottiaux：全球 Codex 速率限制（额度）已于太平洋时间 12 月 1 日完成重置。正在持续盯梢下一次重置窗口。</p>'],
+      notice: ['📢 官方重置公告详情', `<p style="font-size:14px;background:var(--bg);padding:12px;border-radius:10px;border:2px solid var(--bd)">@thsottiaux：${noticeText}</p>`],
+      edit: ['✏️ 手动校准重置倒计时', '<p class="sub">输入距离重置还剩几小时（留空或填 0 则清除倒计时）：</p><div class="inrow"><input id="eh" type="number" step="0.5" placeholder="例如：12（表示12小时后）" /></div><div class="inrow"><input id="em" placeholder="公告备注（可选）" /></div><div class="inrow"><button class="sbtn" style="width:100%" onclick="saveSchedule()">保存并开始倒计时</button></div>'],
       sub: ['🔔 开启重置推送提醒', '<p class="sub">检测到新重置推文时立即通知：</p><div class="inrow"><input id="si" placeholder="邮箱或 @Telegram" /><button class="sbtn" onclick="g(\'sm\').textContent=g(\'si\').value?\'✅ 已登记提醒\':\'请输入有效账号\'">订阅</button></div><p id="sm" style="font-size:13px;color:#22c55e;font-weight:700;margin-top:8px"></p>'],
       hist: ['📊 近期 Codex 重置历史', '<div class="row"><span><b>#75</b> 全球常规重置</span><span>12月02日 08:00</span></div><div class="row"><span><b>#74</b> 备用重置额度</span><span>11月26日 15:26</span></div><div class="row"><span><b>#73</b> 全球常规重置</span><span>11月20日 08:00</span></div><div class="row" style="border:none"><span><b>#72</b> 周末额度补充</span><span>11月14日 07:30</span></div>']
     };
